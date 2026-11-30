@@ -495,14 +495,25 @@
         <details class="finding-card">
           <summary>
             <div class="finding-meta">
-              <span class="finding-tag">EXPOSED ADMIN API · CRITICAL</span>
+              <span class="finding-tag">EXPOSED ADMIN API · CRITICAL (9–10)</span>
               <span class="exp-date">CASE 03 · BUG BOUNTY</span>
             </div>
-            <div class="finding-title">Unauthenticated WireMock Admin API Exposure &amp; Routing Control</div>
+            <div class="finding-title">Unauthenticated WireMock Admin API Access &amp; Routing Control</div>
             <div class="finding-hint">[+] Click to expand details</div>
           </summary>
           <div class="finding-body">
-            <p><strong>Overview:</strong> [Placeholder — we will add the redacted technical details next.]</p>
+            <p>
+              <strong>Context:</strong> Discovered during external attack-surface reconnaissance on a private HackerOne bug bounty program (reported April 2026, triaged as Critical severity, and closed as a duplicate of a prior submission).
+            </p>
+            <p>
+              <strong>The Flaw:</strong> An internet-facing WireMock instance exposed its administrative API at <code>/__admin/mappings</code> without authentication or network-level access controls.
+            </p>
+            <p>
+              <strong>Impact:</strong> Any unauthenticated external user could inspect existing API stub configurations—exposing embedded carrier integration credentials—and issue unauthenticated <code>POST</code> requests to inject custom mappings and alter server routing behavior.
+            </p>
+            <p>
+              <strong>Remediation:</strong> Restricted the WireMock administrative interface to internal/VPN networks via firewall rules, enforced strong authentication on all <code>/__admin/*</code> endpoints, and rotated the exposed carrier integration credentials.
+            </p>
           </div>
         </details>
       </div>
