@@ -445,14 +445,25 @@
         <details class="finding-card">
           <summary>
             <div class="finding-meta">
-              <span class="finding-tag">WEB / API AUTHORIZATION</span>
+              <span class="finding-tag">BROKEN AUTHENTICATION · API EXPOSURE</span>
               <span class="exp-date">CASE 01</span>
             </div>
-            <div class="finding-title">Broken Access Control in Multi-Tenant Corporate Application</div>
+            <div class="finding-title">Unauthenticated Read/Write/Patch API Access &amp; User Credential Exposure</div>
             <div class="finding-hint">[+] Click to expand details</div>
           </summary>
           <div class="finding-body">
-            <p><strong>Overview:</strong> [Placeholder — we will add the redacted technical details next.]</p>
+            <p>
+              <strong>Context:</strong> Discovered during security testing of a web platform used to organize and manage recreational football matches and player rosters.
+            </p>
+            <p>
+              <strong>The Flaw:</strong> Core backend API endpoints lacked authentication enforcement entirely, allowing unauthenticated requests to interact directly with application data and exposing sensitive user credentials in API responses.
+            </p>
+            <p>
+              <strong>Impact (Unauthenticated Read, Write &amp; Patch):</strong> Without any valid session or credentials, an external attacker could query user records and retrieve exposed credentials (<strong>Read</strong>), inject new entries into platform resources (<strong>Write</strong>), and alter existing user or match data via unauthenticated update requests (<strong>Patch</strong>).
+            </p>
+            <p>
+              <strong>Remediation:</strong> Enforced authentication middleware across all API routes by default, stripped sensitive credential fields from serialized API responses, and added object-level authorization checks before allowing state-changing requests.
+            </p>
           </div>
         </details>
 
