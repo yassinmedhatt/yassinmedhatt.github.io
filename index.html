@@ -8,6 +8,7 @@
     :root {
       --bg: #0a0a0a;
       --surface: #121212;
+      --surface-hover: #18181b;
       --border: #222222;
       --text: #ededed;
       --muted: #8e8e93;
@@ -41,6 +42,8 @@
 
     section:last-child {
       border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
     }
 
     .eyebrow {
@@ -58,11 +61,50 @@
       margin-bottom: 0.75rem;
     }
 
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+    }
+
     .tagline {
       font-size: 1.1rem;
       color: var(--muted);
       max-width: 600px;
+      margin-bottom: 1.75rem;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
       margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .btn-primary {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .meta-grid {
@@ -92,17 +134,101 @@
       font-weight: 500;
       color: var(--text);
     }
+
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.35rem 1.5rem;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .exp-role {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .exp-date {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .exp-org {
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .exp-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .exp-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .doc-link {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .doc-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
   </style>
 </head>
 <body>
   <main>
     <!-- SECTION 1: PERSONAL INFO -->
     <section id="about">
-      <div class="eyebrow">// PROFILE</div>
+      <div class="eyebrow">// 01. PROFILE</div>
       <h1>Yassin Elwehishi</h1>
       <p class="tagline">
         Offensive security researcher and AppSec/Cloud security practitioner focused on finding and fixing real-world vulnerabilities.
       </p>
+
+      <div class="action-row">
+        <a
+          href="mailto:your.email@example.com?subject=CV%20Request%20%E2%80%94%20%5BYour%20Name%20/%20Company%5D&body=Hi%20Yassin%2C%0A%0AI%20would%20like%20to%20request%20a%20copy%20of%20your%20CV.%0A%0A-%20Your%20Name%3A%20%5BEnter%20Name%5D%0A-%20Organization%20/%20Role%3A%20%5BEnter%20Company%20or%20Project%5D%0A-%20Reason%20for%20request%3A%20%5BHiring%20/%20Freelance%20Inquiry%20/%20Collaboration%5D%0A%0ABest%2C%0A%5BYour%20Name%5D"
+          class="btn btn-primary"
+        >
+          ✉ Request CV
+        </a>
+        <a
+          href="mailto:your.email@example.com?subject=General%20Inquiry%20%E2%80%94%20%5BYour%20Name%20/%20Company%5D&body=Hi%20Yassin%2C%0A%0AI%20am%20reaching%20out%20regarding%3A%0A%0A-%20Your%20Name%3A%20%5BEnter%20Name%5D%0A-%20Organization%3A%20%5BEnter%20Company%5D%0A-%20Details%3A%20%5BEnter%20Message%5D"
+          class="btn"
+        >
+          Get in Touch
+        </a>
+      </div>
 
       <div class="meta-grid">
         <div class="meta-card">
@@ -119,12 +245,69 @@
         </div>
         <div class="meta-card">
           <div class="meta-label">Graduation / Year</div>
-          <div class="meta-value">2027</div>
+          <div class="meta-value">2026</div>
         </div>
       </div>
     </section>
 
-    <!-- NEXT SECTIONS WILL GO HERE -->
+    <!-- SECTION 2: EXPERIENCE & CREDENTIALS -->
+    <section id="experience">
+      <div class="eyebrow">// 02. EXPERIENCE &amp; CREDENTIALS</div>
+      <h2>Experience &amp; Verification</h2>
+
+      <div class="exp-list">
+        <div class="exp-card">
+          <div class="exp-header">
+            <div class="exp-role">Bachelor's Thesis Researcher</div>
+            <div class="exp-date">2026</div>
+          </div>
+          <div class="exp-org">CISPA Helmholtz Center for Information Security · Saarbrücken</div>
+          <p class="exp-desc">
+            Researching the security and privacy implications of the W3C Reporting API and browser telemetry mechanisms across modern web ecosystems.
+          </p>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-header">
+            <div class="exp-role">Cloud Security &amp; Software Engineering Intern</div>
+            <div class="exp-date">2026</div>
+          </div>
+          <div class="exp-org">IBM</div>
+          <p class="exp-desc">
+            Worked on Kubernetes cluster hardening, containerized workloads, CI/CD security pipelines in Azure DevOps, and automated vulnerability scanning using Trivy.
+          </p>
+          <div class="exp-links">
+            <a
+              href="mailto:your.email@example.com?subject=Request%3A%20IBM%20Experience%20Letter%20%E2%80%94%20%5BYour%20Name%20/%20Company%5D&body=Hi%20Yassin%2C%0A%0ACould%20you%20please%20share%20verification%20or%20your%20experience%20letter%20for%20your%20IBM%20internship%3F%0A%0A-%20Your%20Name%3A%20%5BEnter%20Name%5D%0A-%20Organization%20/%20Role%3A%20%5BEnter%20Company%20or%20Role%5D%0A-%20Context%3A%20%5BHiring%20/%20Client%20Verification%5D%0A%0AThanks%2C%0A%5BYour%20Name%5D"
+              class="doc-link"
+            >
+              ✉ Request IBM Experience Letter
+            </a>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-header">
+            <div class="exp-role">Cybersecurity Intern</div>
+            <div class="exp-date">2026</div>
+          </div>
+          <div class="exp-org">CyShield</div>
+          <p class="exp-desc">
+            Executed vulnerability assessments, network security reviews, and security operations workflows across enterprise infrastructure.
+          </p>
+          <div class="exp-links">
+            <a
+              href="mailto:your.email@example.com?subject=Request%3A%20CyShield%20Experience%20Letter%20%E2%80%94%20%5BYour%20Name%20/%20Company%5D&body=Hi%20Yassin%2C%0A%0ACould%20you%20please%20share%20verification%20or%20your%20experience%20letter%20for%20your%20CyShield%20internship%3F%0A%0A-%20Your%20Name%3A%20%5BEnter%20Name%5D%0A-%20Organization%20/%20Role%3A%20%5BEnter%20Company%20or%20Role%5D%0A-%20Context%3A%20%5BHiring%20/%20Client%20Verification%5D%0A%0AThanks%2C%0A%5BYour%20Name%5D"
+              class="doc-link"
+            >
+              ✉ Request CyShield Experience Letter
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 WILL GO HERE -->
   </main>
 </body>
 </html>
