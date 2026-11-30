@@ -203,6 +203,51 @@
       border-color: var(--accent);
       color: var(--accent);
     }
+
+    /* Findings & Case Studies */
+    .finding-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.35rem 1.5rem;
+    }
+
+    .finding-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .finding-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .finding-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+
+    .finding-details {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .finding-details strong {
+      color: var(--text);
+      font-weight: 500;
+    }
   </style>
 </head>
 <body>
@@ -307,7 +352,74 @@
       </div>
     </section>
 
-    <!-- SECTION 3 WILL GO HERE -->
+   <!-- SECTION 3: SECURITY FINDINGS & CASE STUDIES -->
+    <section id="findings">
+      <div class="eyebrow">// 03. SECURITY FINDINGS</div>
+      <h2>Selected Findings &amp; Assessments</h2>
+
+      <div class="exp-list">
+        <div class="finding-card">
+          <div class="finding-meta">
+            <span class="finding-tag">WEB / API AUTHORIZATION</span>
+            <span class="exp-date">CASE 01</span>
+          </div>
+          <div class="finding-title">Broken Access Control in Multi-Tenant Corporate Application</div>
+          <p class="finding-details">
+            <strong>Impact:</strong> Authenticated low-privilege users could read and modify cross-tenant resources via predictable object identifiers.<br />
+            <strong>Remediation:</strong> Enforced server-side tenant-scoped authorization checks at the data-access layer.
+          </p>
+          <div class="exp-links">
+            <a
+              href="mailto:your.email@example.com?subject=Request%3A%20Sanitized%20Write-Up%20(Case%2001)%20%E2%80%94%20%5BYour%20Name%20/%20Company%5D&body=Hi%20Yassin%2C%0A%0AI%20would%20like%20to%20request%20the%20sanitized%20technical%20write-up%20for%20Case%2001%20(Broken%20Access%20Control).%0A%0A-%20Your%20Name%3A%20%5BEnter%20Name%5D%0A-%20Organization%20/%20Role%3A%20%5BEnter%20Company%20or%20Role%5D%0A-%20Context%3A%20%5BHiring%20/%20Freelance%20Review%5D%0A%0AThanks%2C%0A%5BYour%20Name%5D"
+              class="doc-link"
+            >
+              ✉ Request Sanitized Write-Up
+            </a>
+          </div>
+        </div>
+
+        <div class="finding-card">
+          <div class="finding-meta">
+            <span class="finding-tag">EXTERNAL PERIMETER &amp; AUTH</span>
+            <span class="exp-date">CASE 02</span>
+          </div>
+          <div class="finding-title">Authentication &amp; Exposure Flaws on Public Web Infrastructure</div>
+          <p class="finding-details">
+            <strong>Impact:</strong> Exposed management interfaces and permissive session controls created an unauthorized entry vector.<br />
+            <strong>Remediation:</strong> Restricted administrative endpoints, hardened session policies, and locked down external exposure.
+          </p>
+          <div class="exp-links">
+            <a
+              href="mailto:your.email@example.com?subject=Request%3A%20Sanitized%20Write-Up%20(Case%2002)%20%E2%80%94%20%5BYour%20Name%20/%20Company%5D&body=Hi%20Yassin%2C%0A%0AI%20would%20like%20to%20request%20the%20sanitized%20technical%20write-up%20for%20Case%2002%20(Infrastructure%20Auth%20%26%20Perimeter).%0A%0A-%20Your%20Name%3A%20%5BEnter%20Name%5D%0A-%20Organization%20/%20Role%3A%20%5BEnter%20Company%20or%20Role%5D%0A-%20Context%3A%20%5BHiring%20/%20Freelance%20Review%5D%0A%0AThanks%2C%0A%5BYour%20Name%5D"
+              class="doc-link"
+            >
+              ✉ Request Sanitized Write-Up
+            </a>
+          </div>
+        </div>
+
+        <div class="finding-card">
+          <div class="finding-meta">
+            <span class="finding-tag">FULL-SCOPE DELIVERABLE</span>
+            <span class="exp-date">SAMPLE REPORT</span>
+          </div>
+          <div class="finding-title">Web &amp; API Security Assessment Report (Lab Target)</div>
+          <p class="finding-details">
+            <strong>Includes:</strong> Executive risk summary, CVSS-scored findings, step-by-step reproduction, and developer remediation patches.
+          </p>
+          <div class="exp-links">
+            <a
+              href="mailto:yassinmedhat7105@gmail.com?subject=Request%3A%20Sample%20Security%20Assessment%20Report%20%E2%80%94%20%5BYour%20Name%20/%20Company%5D&body=Hi%20Yassin%2C%0A%0ACould%20you%20share%20your%20sample%20Web%20%26%20API%20Security%20Assessment%20Report%3F%0A%0A-%20Your%20Name%3A%20%5BEnter%20Name%5D%0A-%20Organization%20/%20Project%3A%20%5BEnter%20Company%20or%20App%5D%0A-%20Context%3A%20%5BEvaluating%20for%20an%20Assessment%20/%20Hiring%5D%0A%0AThanks%2C%0A%5BYour%20Name%5D"
+              class="doc-link"
+            >
+              ✉ Request Sample Report
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 WILL GO HERE -->
   </main>
 </body>
 </html>
