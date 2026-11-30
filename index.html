@@ -491,6 +491,95 @@
       min-width: 540px;
       height: auto;
     }
+
+/* Section 4: Bento Capabilities Grid */
+    .cap-bento {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 640px) {
+      .cap-bento {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cap-card {
+      position: relative;
+      background: linear-gradient(180deg, #141417 0%, #101012 100%);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cap-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .cap-card.featured {
+      grid-column: 1 / -1;
+      border-left: 3px solid var(--accent);
+    }
+
+    .cap-index {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.45rem;
+    }
+
+    .cap-title {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+      margin-bottom: 0.65rem;
+    }
+
+    .cap-plain {
+      font-size: 0.9rem;
+      color: #b4b4bb;
+      background: rgba(255, 255, 255, 0.025);
+      border-left: 2px solid #2e2e34;
+      padding: 0.55rem 0.8rem;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 1rem;
+    }
+
+    .cap-plain-label {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .cap-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: auto;
+    }
+
+    .cap-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
     
   </style>
 </head>
@@ -771,68 +860,97 @@ Host: wiremock-[REDACTED]
       </div>
     </section>
     <!-- SECTION 4: FIXED-SCOPE FREELANCE SERVICES -->
-    <section id="services">
-      <div class="eyebrow">// 04. FREELANCE SERVICES</div>
-      <h2>Fixed-Scope Security Checks</h2>
+    <!-- SECTION 4: CAPABILITIES & TECHNICAL FOCUS -->
+    <section id="capabilities">
+      <div class="eyebrow">// 04. CAPABILITIES</div>
+      <h2>What I Build, Break &amp; Harden</h2>
       <p class="section-note">
-        Targeted, low-friction engagements for indie builders, startups, and small teams—clear scope, practical fixes, no agency bloat.
+        Core technical areas I work across—written in engineering terms alongside what each actually means in practice.
       </p>
 
-      <div class="services-grid">
-        <div class="service-card">
-          <div class="service-top">
-            <div class="service-title">API &amp; Auth Spot Check</div>
-            <div class="service-rate">From $200</div>
+      <div class="cap-bento">
+        <!-- FEATURED FULL-WIDTH CARD -->
+        <div class="cap-card featured">
+          <div>
+            <div class="cap-index">01 // APPSEC &amp; AUTHORIZATION</div>
+            <div class="cap-title">API &amp; Authentication Security Auditing</div>
+            <div class="cap-plain">
+              <span class="cap-plain-label">In plain English</span>
+              Testing how an app verifies who you are and making sure users can only read, edit, or delete data they are actually allowed to touch.
+            </div>
           </div>
-          <p class="service-desc">
-            Focused review of key endpoints for broken authentication, missing object-level access checks, and sensitive data exposure, delivered with concrete fix notes.
-          </p>
-          <div class="service-footer">
-            <span class="service-meta">TURNAROUND: 2–3 DAYS · WRITTEN AUTHORIZATION REQUIRED</span>
-            <a
-              href="mailto:your.email@example.com?subject=Freelance%20Inquiry%3A%20API%20%26%20Auth%20Spot%20Check%20%E2%80%94%20%5BYour%20Name%5D&body=Hi%20Yassin%2C%0A%0AI%20would%20like%20to%20book%20an%20API%20%26%20Auth%20Spot%20Check.%0A%0A-%20Target%20/%20App%20URL%3A%20%5BEnter%20URL%5D%0A-%20Main%20concerns%3A%20%5BAuth%2C%20API%20endpoints%2C%20data%20exposure%5D%0A-%20Timeline%3A%20%5BEnter%20target%20dates%5D%0A%0ABest%2C%0A%5BYour%20Name%5D"
-              class="doc-link"
-            >
-              ✉ Book Spot Check
-            </a>
-          </div>
-        </div>
-
-        <div class="service-card">
-          <div class="service-top">
-            <div class="service-title">Secret, Config &amp; Perimeter Hygiene Check</div>
-            <div class="service-rate">From $200</div>
-          </div>
-          <p class="service-desc">
-            Check exposed client-side secrets/API keys, open administrative endpoints, misconfigured headers/TLS, and obvious external attack-surface leaks.
-          </p>
-          <div class="service-footer">
-            <span class="service-meta">TURNAROUND: 1–2 DAYS · NON-INTRUSIVE SCOPE</span>
-            <a
-              href="mailto:your.email@example.com?subject=Freelance%20Inquiry%3A%20Secret%20%26%20Perimeter%20Check%20%E2%80%94%20%5BYour%20Name%5D&body=Hi%20Yassin%2C%0A%0AI%20would%20like%20to%20request%20a%20Secret%2C%20Config%20%26%20Perimeter%20Hygiene%20Check.%0A%0A-%20Domain%20/%20Repo%20or%20App%3A%20%5BEnter%20Target%5D%0A-%20What%20you%20want%20checked%3A%20%5BAPI%20keys%2C%20exposed%20panels%2C%20headers%5D%0A-%20Timeline%3A%20%5BEnter%20target%20dates%5D%0A%0ABest%2C%0A%5BYour%20Name%5D"
-              class="doc-link"
-            >
-              ✉ Request Check
-            </a>
+          <div class="cap-tags">
+            <span class="cap-tag">Broken Auth</span>
+            <span class="cap-tag">IDOR / BOLA</span>
+            <span class="cap-tag">Session Logic</span>
+            <span class="cap-tag">REST / GraphQL</span>
           </div>
         </div>
 
-        <div class="service-card">
-          <div class="service-top">
-            <div class="service-title">Container &amp; CI/CD Hardening Pass</div>
-            <div class="service-rate">From $250</div>
+        <!-- 2x2 BENTO GRID -->
+        <div class="cap-card">
+          <div>
+            <div class="cap-index">02 // DEVSECOPS &amp; CLOUD</div>
+            <div class="cap-title">Secure CI/CD Pipelines &amp; Container Hardening</div>
+            <div class="cap-plain">
+              <span class="cap-plain-label">In plain English</span>
+              Setting up automated build-and-deploy workflows that catch vulnerable packages and leaked secrets before code goes live.
+            </div>
           </div>
-          <p class="service-desc">
-            Review Dockerfiles, pipeline configurations, and container image vulnerabilities for leaked credentials, overly broad permissions, and risky defaults.
-          </p>
-          <div class="service-footer">
-            <span class="service-meta">TURNAROUND: 2–4 DAYS · REPO / CONFIG REVIEW</span>
-            <a
-              href="mailto:your.email@example.com?subject=Freelance%20Inquiry%3A%20Container%20%26%20CI/CD%20Hardening%20%E2%80%94%20%5BYour%20Name%5D&body=Hi%20Yassin%2C%0A%0AI%20would%20like%20to%20book%20a%20Container%20%26%20CI/CD%20Hardening%20Pass.%0A%0A-%20Stack%20%28Docker%2C%20K8s%2C%20CI/CD%29%3A%20%5BEnter%20Stack%5D%0A-%20Scope%3A%20%5BImages%2C%20pipelines%2C%20secrets%5D%0A-%20Timeline%3A%20%5BEnter%20target%20dates%5D%0A%0ABest%2C%0A%5BYour%20Name%5D"
-              class="doc-link"
-            >
-              ✉ Book Hardening Pass
-            </a>
+          <div class="cap-tags">
+            <span class="cap-tag">Docker</span>
+            <span class="cap-tag">Kubernetes</span>
+            <span class="cap-tag">Azure DevOps</span>
+            <span class="cap-tag">Trivy</span>
+          </div>
+        </div>
+
+        <div class="cap-card">
+          <div>
+            <div class="cap-index">03 // RECON &amp; PERIMETER</div>
+            <div class="cap-title">External Attack Surface &amp; Exposure Analysis</div>
+            <div class="cap-plain">
+              <span class="cap-plain-label">In plain English</span>
+              Mapping everything a site or server exposes to the public internet to find open doors, leaked API keys, or forgotten admin panels.
+            </div>
+          </div>
+          <div class="cap-tags">
+            <span class="cap-tag">Asset Discovery</span>
+            <span class="cap-tag">Secret Scanning</span>
+            <span class="cap-tag">Misconfigurations</span>
+          </div>
+        </div>
+
+        <div class="cap-card">
+          <div>
+            <div class="cap-index">04 // INFRASTRUCTURE</div>
+            <div class="cap-title">Network &amp; Infrastructure Vulnerability Assessment</div>
+            <div class="cap-plain">
+              <span class="cap-plain-label">In plain English</span>
+              Inspecting servers, open services, and network setups to locate weak points and privilege escalation paths before attackers do.
+            </div>
+          </div>
+          <div class="cap-tags">
+            <span class="cap-tag">Network Enumeration</span>
+            <span class="cap-tag">Privilege Escalation</span>
+            <span class="cap-tag">Linux Hardening</span>
+          </div>
+        </div>
+
+        <div class="cap-card">
+          <div>
+            <div class="cap-index">05 // ENGINEERING</div>
+            <div class="cap-title">Security-First Full-Stack &amp; Systems Development</div>
+            <div class="cap-plain">
+              <span class="cap-plain-label">In plain English</span>
+              Writing clean backend, frontend, and low-level code with security built into the architecture rather than patched on afterward.
+            </div>
+          </div>
+          <div class="cap-tags">
+            <span class="cap-tag">Python</span>
+            <span class="cap-tag">C / C++</span>
+            <span class="cap-tag">TypeScript / Node</span>
+            <span class="cap-tag">SQL / NoSQL</span>
           </div>
         </div>
       </div>
