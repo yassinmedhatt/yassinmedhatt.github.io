@@ -338,6 +338,102 @@
       color: var(--text);
       font-weight: 500;
     }
+
+    /* Severity Meter */
+    .sev-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .sev-bars {
+      display: inline-flex;
+      gap: 2px;
+    }
+
+    .sev-bars span {
+      width: 6px;
+      height: 11px;
+      border-radius: 1.5px;
+      background: #27272a;
+    }
+
+    .sev-critical .sev-bars span { background: #ef4444; }
+    .sev-critical { color: #f87171; }
+
+    .sev-high .sev-bars span:nth-child(-n+4) { background: #f97316; }
+    .sev-high { color: #fb923c; }
+
+    /* Sanitized HTTP Terminal Block */
+    .terminal-box {
+      background: #070708;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin: 0.9rem 0;
+      overflow: hidden;
+    }
+
+    .terminal-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.4rem 0.85rem;
+      background: #141416;
+      border-bottom: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .terminal-dots {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .terminal-dots i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2e2e32;
+      display: inline-block;
+    }
+
+    .terminal-box pre {
+      margin: 0;
+      padding: 0.85rem 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: #d4d4d8;
+      overflow-x: auto;
+    }
+
+    .t-method { color: #38bdf8; font-weight: 600; }
+    .t-status { color: #f87171; font-weight: 600; }
+    .t-key { color: #a1a1aa; }
+    .t-redact { color: #fbbf24; }
+    .t-comment { color: #52525b; }
+
+    /* Inline SVG Diagram Wrapper */
+    .diagram-box {
+      background: #070708;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+      margin: 0.9rem 0;
+      overflow-x: auto;
+    }
+
+    .diagram-box svg {
+      display: block;
+      width: 100%;
+      min-width: 540px;
+      height: auto;
+    }
+    
   </style>
 </head>
 <body>
@@ -455,6 +551,10 @@
         <details class="finding-card">
           <summary>
             <div class="finding-meta">
+              <span class="sev-badge sev-critical">
+  <span class="sev-bars"><span></span><span></span><span></span><span></span><span></span></span>
+  CRITICAL · CWE-306
+</span>
               <span class="finding-tag">BROKEN AUTHENTICATION · API EXPOSURE</span>
               <span class="exp-date">CASE 01</span>
             </div>
@@ -462,6 +562,29 @@
             <div class="finding-hint">[+] Click to expand details</div>
           </summary>
           <div class="finding-body">
+            <div class="terminal-box">
+              <div class="terminal-bar">
+                <span class="terminal-dots"><i></i><i></i><i></i></span>
+                <span>SANITIZED HTTP PROOF OF CONCEPT (UNAUTHENTICATED)</span>
+              </div>
+              <pre><span class="t-comment"># 1. Unauthenticated read exposes sensitive user fields</span>
+<span class="t-method">GET</span> /api/users/[REDACTED_ID] HTTP/1.1
+Host: [REDACTED-PLATFORM]
+
+<span class="t-status">HTTP/1.1 200 OK</span>
+{
+  <span class="t-key">"id"</span>: <span class="t-redact">"[REDACTED]"</span>,
+  <span class="t-key">"email"</span>: <span class="t-redact">"[REDACTED]"</span>,
+  <span class="t-key">"credentials"</span>: <span class="t-redact">"[EXPOSED_SENSITIVE_VALUE]"</span>
+}
+
+<span class="t-comment"># 2. Unauthenticated state modification allowed without token</span>
+<span class="t-method">PATCH</span> /api/users/[REDACTED_ID] HTTP/1.1
+Content-Type: application/json
+
+{ <span class="t-key">"role_or_profile_field"</span>: <span class="t-redact">"[MODIFIED_VALUE]"</span> }
+<span class="t-status">HTTP/1.1 200 OK</span></pre>
+            </div>
             <p>
               <strong>Context:</strong> Discovered during security testing of a web platform used to organize and manage recreational football matches and player rosters.
             </p>
@@ -480,6 +603,10 @@
        <details class="finding-card">
           <summary>
             <div class="finding-meta">
+              <span class="sev-badge sev-high">
+  <span class="sev-bars"><span></span><span></span><span></span><span></span><span></span></span>
+  HIGH · CWE-798
+</span>
               <span class="finding-tag">SECRET EXPOSURE · PUBLIC INFRASTRUCTURE</span>
               <span class="exp-date">CASE 02</span>
             </div>
@@ -487,6 +614,36 @@
             <div class="finding-hint">[+] Click to expand details</div>
           </summary>
           <div class="finding-body">
+            <div class="diagram-box">
+              <svg viewBox="0 0 640 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Client-side API key exposure flow">
+                <defs>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+                  </marker>
+                </defs>
+
+                <!-- Box 1 -->
+                <rect x="8" y="20" width="175" height="68" rx="6" fill="#121214" stroke="#27272a" />
+                <text x="95" y="47" fill="#ededed" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle" font-weight="600">PUBLIC GOV FRONTEND</text>
+                <text x="95" y="67" fill="#8e8e93" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">Client-Side JS Bundle</text>
+
+                <!-- Arrow 1 -->
+                <line x1="186" y1="54" x2="226" y2="54" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow)" />
+
+                <!-- Box 2 -->
+                <rect x="232" y="20" width="175" height="68" rx="6" fill="#181212" stroke="#ef4444" stroke-opacity="0.6" />
+                <text x="319" y="47" fill="#f87171" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle" font-weight="600">HARDCODED SECRET</text>
+                <text x="319" y="67" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">sk-proj-[REDACTED]</text>
+
+                <!-- Arrow 2 -->
+                <line x1="410" y1="54" x2="450" y2="54" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow)" />
+
+                <!-- Box 3 -->
+                <rect x="456" y="20" width="176" height="68" rx="6" fill="#121214" stroke="#27272a" />
+                <text x="544" y="47" fill="#ededed" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle" font-weight="600">OPENAI LLM API</text>
+                <text x="544" y="67" fill="#8e8e93" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">Unauthorized Quota &amp; Access</text>
+              </svg>
+            </div>
             <p>
               <strong>Context:</strong> Identified during external reconnaissance of a public-facing government web application integrating AI-assisted features.
             </p>
@@ -505,6 +662,10 @@
         <details class="finding-card">
           <summary>
             <div class="finding-meta">
+              <span class="sev-badge sev-critical">
+  <span class="sev-bars"><span></span><span></span><span></span><span></span><span></span></span>
+  CRITICAL (9–10) · CWE-306
+</span>
               <span class="finding-tag">EXPOSED ADMIN API · CRITICAL (9–10)</span>
               <span class="exp-date">CASE 03 · BUG BOUNTY</span>
             </div>
@@ -518,6 +679,29 @@
             <p>
               <strong>The Flaw:</strong> An internet-facing WireMock instance exposed its administrative API at <code>/__admin/mappings</code> without authentication or network-level access controls.
             </p>
+            <div class="terminal-box">
+              <div class="terminal-bar">
+                <span class="terminal-dots"><i></i><i></i><i></i></span>
+                <span>SANITIZED HTTP PROOF OF CONCEPT (WIREMOCK ADMIN API)</span>
+              </div>
+              <pre><span class="t-comment"># 1. Unauthenticated access to WireMock administrative mappings</span>
+<span class="t-method">GET</span> /__admin/mappings HTTP/1.1
+Host: wiremock-[REDACTED]
+
+<span class="t-status">HTTP/1.1 200 OK</span>
+{
+  <span class="t-key">"mappings"</span>: [
+    {
+      <span class="t-key">"request"</span>: { <span class="t-key">"urlPath"</span>: <span class="t-redact">"/[REDACTED_CARRIER_ROUTE]"</span> },
+      <span class="t-key">"response"</span>: { <span class="t-key">"headers"</span>: { <span class="t-key">"Authorization"</span>: <span class="t-redact">"[EXPOSED_CARRIER_CREDENTIAL]"</span> } }
+    }
+  ]
+}
+
+<span class="t-comment"># 2. Arbitrary server routing injection via unauthenticated POST</span>
+<span class="t-method">POST</span> /__admin/mappings HTTP/1.1
+<span class="t-status">HTTP/1.1 201 Created</span></pre>
+            </div>
             <p>
               <strong>Impact:</strong> Any unauthenticated external user could inspect existing API stub configurations—exposing embedded carrier integration credentials—and issue unauthenticated <code>POST</code> requests to inject custom mappings and alter server routing behavior.
             </p>
