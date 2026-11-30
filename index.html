@@ -15,6 +15,64 @@
       --accent: #38bdf8;
     }
 
+    /* Freelance Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.35rem 1.5rem;
+    }
+
+    .service-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .service-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .service-rate {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .service-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .service-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .service-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -712,7 +770,73 @@ Host: wiremock-[REDACTED]
         </details>
       </div>
     </section>
-    <!-- SECTION 4 WILL GO HERE -->
+    <!-- SECTION 4: FIXED-SCOPE FREELANCE SERVICES -->
+    <section id="services">
+      <div class="eyebrow">// 04. FREELANCE SERVICES</div>
+      <h2>Fixed-Scope Security Checks</h2>
+      <p class="section-note">
+        Targeted, low-friction engagements for indie builders, startups, and small teams—clear scope, practical fixes, no agency bloat.
+      </p>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-top">
+            <div class="service-title">API &amp; Auth Spot Check</div>
+            <div class="service-rate">From $200</div>
+          </div>
+          <p class="service-desc">
+            Focused review of key endpoints for broken authentication, missing object-level access checks, and sensitive data exposure, delivered with concrete fix notes.
+          </p>
+          <div class="service-footer">
+            <span class="service-meta">TURNAROUND: 2–3 DAYS · WRITTEN AUTHORIZATION REQUIRED</span>
+            <a
+              href="mailto:your.email@example.com?subject=Freelance%20Inquiry%3A%20API%20%26%20Auth%20Spot%20Check%20%E2%80%94%20%5BYour%20Name%5D&body=Hi%20Yassin%2C%0A%0AI%20would%20like%20to%20book%20an%20API%20%26%20Auth%20Spot%20Check.%0A%0A-%20Target%20/%20App%20URL%3A%20%5BEnter%20URL%5D%0A-%20Main%20concerns%3A%20%5BAuth%2C%20API%20endpoints%2C%20data%20exposure%5D%0A-%20Timeline%3A%20%5BEnter%20target%20dates%5D%0A%0ABest%2C%0A%5BYour%20Name%5D"
+              class="doc-link"
+            >
+              ✉ Book Spot Check
+            </a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-top">
+            <div class="service-title">Secret, Config &amp; Perimeter Hygiene Check</div>
+            <div class="service-rate">From $200</div>
+          </div>
+          <p class="service-desc">
+            Check exposed client-side secrets/API keys, open administrative endpoints, misconfigured headers/TLS, and obvious external attack-surface leaks.
+          </p>
+          <div class="service-footer">
+            <span class="service-meta">TURNAROUND: 1–2 DAYS · NON-INTRUSIVE SCOPE</span>
+            <a
+              href="mailto:your.email@example.com?subject=Freelance%20Inquiry%3A%20Secret%20%26%20Perimeter%20Check%20%E2%80%94%20%5BYour%20Name%5D&body=Hi%20Yassin%2C%0A%0AI%20would%20like%20to%20request%20a%20Secret%2C%20Config%20%26%20Perimeter%20Hygiene%20Check.%0A%0A-%20Domain%20/%20Repo%20or%20App%3A%20%5BEnter%20Target%5D%0A-%20What%20you%20want%20checked%3A%20%5BAPI%20keys%2C%20exposed%20panels%2C%20headers%5D%0A-%20Timeline%3A%20%5BEnter%20target%20dates%5D%0A%0ABest%2C%0A%5BYour%20Name%5D"
+              class="doc-link"
+            >
+              ✉ Request Check
+            </a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-top">
+            <div class="service-title">Container &amp; CI/CD Hardening Pass</div>
+            <div class="service-rate">From $250</div>
+          </div>
+          <p class="service-desc">
+            Review Dockerfiles, pipeline configurations, and container image vulnerabilities for leaked credentials, overly broad permissions, and risky defaults.
+          </p>
+          <div class="service-footer">
+            <span class="service-meta">TURNAROUND: 2–4 DAYS · REPO / CONFIG REVIEW</span>
+            <a
+              href="mailto:your.email@example.com?subject=Freelance%20Inquiry%3A%20Container%20%26%20CI/CD%20Hardening%20%E2%80%94%20%5BYour%20Name%5D&body=Hi%20Yassin%2C%0A%0AI%20would%20like%20to%20book%20a%20Container%20%26%20CI/CD%20Hardening%20Pass.%0A%0A-%20Stack%20%28Docker%2C%20K8s%2C%20CI/CD%29%3A%20%5BEnter%20Stack%5D%0A-%20Scope%3A%20%5BImages%2C%20pipelines%2C%20secrets%5D%0A-%20Timeline%3A%20%5BEnter%20target%20dates%5D%0A%0ABest%2C%0A%5BYour%20Name%5D"
+              class="doc-link"
+            >
+              ✉ Book Hardening Pass
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 </body>
 </html>
