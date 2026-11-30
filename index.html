@@ -467,17 +467,28 @@
           </div>
         </details>
 
-        <details class="finding-card">
+       <details class="finding-card">
           <summary>
             <div class="finding-meta">
-              <span class="finding-tag">EXTERNAL PERIMETER &amp; AUTH</span>
+              <span class="finding-tag">SECRET EXPOSURE · PUBLIC INFRASTRUCTURE</span>
               <span class="exp-date">CASE 02</span>
             </div>
-            <div class="finding-title">Authentication &amp; Exposure Flaws on Public Web Infrastructure</div>
+            <div class="finding-title">Exposed OpenAI LLM API Key on Public Government Web Infrastructure</div>
             <div class="finding-hint">[+] Click to expand details</div>
           </summary>
           <div class="finding-body">
-            <p><strong>Overview:</strong> [Placeholder — we will add the redacted technical details next.]</p>
+            <p>
+              <strong>Context:</strong> Identified during external reconnaissance of a public-facing government web application integrating AI-assisted features.
+            </p>
+            <p>
+              <strong>The Flaw:</strong> A live OpenAI API secret key was hardcoded directly in publicly accessible client-side web assets, allowing any visitor inspecting the page source or network traffic to extract the credential.
+            </p>
+            <p>
+              <strong>Impact:</strong> Any external party could authenticate directly against the OpenAI API under the organization's account—enabling unauthorized compute/quota consumption, unexpected billing exhaustion, potential access to fine-tuned models or files tied to that project, and reputational risk to a public-sector entity.
+            </p>
+            <p>
+              <strong>Remediation:</strong> Immediately revoked and rotated the exposed API key, moved all LLM API calls behind a server-side backend proxy, and stored credentials exclusively in server-side environment variables with usage caps and rate limiting.
+            </p>
           </div>
         </details>
 
